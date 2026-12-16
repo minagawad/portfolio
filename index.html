@@ -136,14 +136,24 @@ nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px
 .bar{height:8px;border-radius:4px;background:var(--line);margin-top:6px;width:150px;max-width:100%}
 .bar i{display:block;height:100%;border-radius:4px;background:var(--pri)}
 
-.cgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:18px;margin-top:8px}
-.contact{display:flex;align-items:center;gap:14px}
-.contact div{flex:1}
-.contact small{display:block;color:var(--mut);font-size:13.5px;font-weight:600}
-.contact b{display:block;overflow-wrap:anywhere;font-size:15.5px}
-.copy{width:44px;height:44px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:var(--mut);display:grid;place-items:center;cursor:pointer;flex:none}
-.copy:hover{color:var(--pri);border-color:var(--pri)}
-.copy svg.i{width:18px;height:18px}
+.cta-box{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;background:var(--tint);border:1px solid var(--line);border-radius:20px;padding:22px 24px;margin-bottom:18px}
+.cta-box h3{font-size:20px}
+.cta-box p{color:var(--mut);margin:4px 0 0}
+.cgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px}
+.contact{display:flex;align-items:center;gap:16px;padding:18px 18px 18px 20px;position:relative;overflow:hidden}
+.contact::before{content:"";position:absolute;inset:0 auto 0 0;width:4px;background:var(--c)}
+.contact:hover{border-color:var(--c);box-shadow:0 14px 30px -20px var(--c)}
+.contact .ic{width:52px;height:52px;border-radius:14px;background:var(--cb);color:var(--c)}
+.contact .ic svg.i{width:24px;height:24px}
+.contact .tx{flex:1}
+.contact small{display:block;color:var(--mut);font-size:13px;font-weight:600}
+.contact b{display:block;overflow-wrap:anywhere;font-size:16px;margin-top:2px}
+.acts{display:flex;gap:8px;flex:none}
+.copy,.go{width:44px;height:44px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:var(--mut);display:grid;place-items:center;cursor:pointer;text-decoration:none}
+.copy:hover,.go:hover{color:var(--c);border-color:var(--c)}
+.go{background:var(--cb);border-color:transparent;color:var(--c)}
+.copy svg.i,.go svg.i{width:18px;height:18px}
+@media(max-width:420px){.contact{padding:16px}.contact .ic{width:44px;height:44px}}
 footer{text-align:center;color:var(--mut);font-size:14px;padding:28px 16px;border-top:1px solid var(--line)}
 </style>
 </head>
@@ -220,13 +230,11 @@ footer{text-align:center;color:var(--mut);font-size:14px;padding:28px 16px;borde
 
 <section id="contact" class="band"><div class="wrap">
 <div class="head"><h2>Let's work together</h2><p>Open to conversations about .NET, Angular and microservices work.</p></div>
-<div class="cgrid">
-<div class="card contact"><div class="ic"><i data-i="mail"></i></div><div><small>Email</small><b id="c-em">minagerges651@gmail.com</b></div><button class="copy" type="button" data-copy="c-em" aria-label="Copy email"><i data-i="copy"></i></button></div>
-<div class="card contact"><div class="ic"><i data-i="phone"></i></div><div><small>Phone</small><b id="c-ph">+20 1208437308</b></div><button class="copy" type="button" data-copy="c-ph" aria-label="Copy phone number"><i data-i="copy"></i></button></div>
-<div class="card contact"><div class="ic"><i data-i="linkedin"></i></div><div><small>LinkedIn</small><b id="c-li">linkedin.com/in/mina-gerges-125564135</b></div><button class="copy" type="button" data-copy="c-li" aria-label="Copy LinkedIn"><i data-i="copy"></i></button></div>
-<div class="card contact"><div class="ic"><i data-i="github"></i></div><div><small>GitHub</small><b id="c-gh"><a href="https://github.com/minagawad" target="_blank" rel="noopener">github.com/minagawad</a></b></div><button class="copy" type="button" data-copy="c-gh" aria-label="Copy GitHub link"><i data-i="copy"></i></button></div>
-<div class="card contact"><div class="ic"><i data-i="instagram"></i></div><div><small>Instagram</small><b id="c-ig">@minadevtips</b></div><button class="copy" type="button" data-copy="c-ig" aria-label="Copy Instagram handle"><i data-i="copy"></i></button></div>
+<div class="cta-box">
+<div><h3>Have a role or a project in mind?</h3><p>Reach me by email, phone or any of the links below.</p></div>
+<a class="btn p" href="mailto:minagerges651@gmail.com"><i data-i="mail"></i>Email me</a>
 </div>
+<div class="cgrid" id="cgrid"></div>
 </div></section>
 
 <footer>© Mina Gerges · Cairo, Egypt</footer>
@@ -238,6 +246,7 @@ code:'<path d="m16 18 6-6-6-6"/><path d="m8 6-6 6 6 6"/>',
 folder:'<path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/>',
 phone:'<path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>',
 github:'<path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/>',
+arrow:'<path d="M7 7h10v10"/><path d="M7 17 17 7"/>',
 mail:'<rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>',
 pin:'<path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/>',
 server:'<rect width="20" height="8" x="2" y="2" rx="2"/><rect width="20" height="8" x="2" y="14" rx="2"/><path d="M6 6h.01M6 18h.01"/>',
@@ -337,9 +346,15 @@ $('eps').innerHTML=Array.from({length:9},(_,i)=>`<div>${i+1}</div>`).join('');
 
 document.querySelectorAll('i[data-i]').forEach(el=>{el.outerHTML=I(el.dataset.i)});
 
-document.querySelectorAll('[data-copy]').forEach(b=>b.addEventListener('click',async()=>{
-const t=$(b.dataset.copy).textContent;
-try{await navigator.clipboard.writeText(t);b.innerHTML=I('check');}catch(e){}
+$('cgrid').innerHTML=[
+["mail","Email","minagerges651@gmail.com","mailto:minagerges651@gmail.com","#5b3ee6","#efebff","Send an email"],
+["phone","Phone","+20 1208437308","tel:+201208437308","#0d8a8a","#e2f4f4","Call"],
+["linkedin","LinkedIn","linkedin.com/in/mina-gerges-125564135","https://www.linkedin.com/in/mina-gerges-125564135/","#0a66c2","#e6f0fa","Open LinkedIn"],
+["github","GitHub","github.com/minagawad","https://github.com/minagawad","#24292f","#eceef1","Open GitHub"],
+["instagram","Instagram","@minadevtips","https://www.instagram.com/minadevtips/","#d6246e","#fde8f1","Open Instagram"]
+].map(([i,l,v,h,c,cb,al])=>`<div class="card contact" style="--c:${c};--cb:${cb}"><div class="ic">${I(i)}</div><div class="tx"><small>${esc(l)}</small><b>${esc(v)}</b></div><div class="acts"><button class="copy" type="button" data-v="${esc(v)}" aria-label="Copy ${esc(l)}">${I('copy')}</button><a class="go" href="${esc(h)}"${h.startsWith('http')?' target="_blank" rel="noopener"':''} aria-label="${esc(al)}">${I('arrow')}</a></div></div>`).join('');
+document.querySelectorAll('.copy[data-v]').forEach(b=>b.addEventListener('click',async()=>{
+try{await navigator.clipboard.writeText(b.dataset.v);b.innerHTML=I('check');}catch(e){}
 setTimeout(()=>{b.innerHTML=I('copy')},1500);
 }));
 }
